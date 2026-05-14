@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NCM 转 MP3 转换器</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.2.0/crypto-js.min.js"></script>
+</head>
+<body>
+    <header class="header">
+        <h1>NCM 转 MP3 / FLAC</h1>
+        <p class="subtitle">网易云音乐加密格式转换器 — 所有处理在浏览器本地完成</p>
+    </header>
+
+    <main class="main">
+        <section class="drop-section">
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-zone-content">
+                    <svg class="drop-icon" viewBox="0 0 24 24" width="48" height="48" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 16V4m0 0L8 8m4-4l4 4M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2"/>
+                    </svg>
+                    <p class="drop-text">拖拽 .ncm 文件到此处</p>
+                    <p class="drop-or">— 或 —</p>
+                    <button class="btn btn-primary" id="chooseFilesBtn">选择文件</button>
+                    <input type="file" id="fileInput" accept=".ncm" multiple hidden>
+                </div>
+            </div>
+        </section>
+
+        <section class="file-list-section" id="fileListSection" style="display:none;">
+            <div class="file-list-header">
+                <h2>文件列表</h2>
+                <div class="batch-actions">
+                    <button class="btn btn-secondary" id="convertAllBtn">全部转换</button>
+                    <button class="btn btn-secondary" id="downloadAllBtn" disabled>全部下载</button>
+                    <button class="btn btn-outline" id="clearBtn">清空</button>
+                </div>
+            </div>
+            <div class="file-list" id="fileList"></div>
+        </section>
+
+        <template id="fileCardTemplate">
+            <div class="file-card" data-id="">
+                <div class="file-card-main">
+                    <div class="file-info">
+                        <div class="file-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <path d="M9 19V6l12-3v13M9 19a2 2 0 01-2 2 2 2 0 01-2-2 2 2 0 012-2h12M9 19a2 2 0 002 2 2 2 0 002-2 2 2 0 00-2-2"/>
+                            </svg>
+                        </div>
+                        <div class="file-details">
+                            <p class="file-name"></p>
+                            <p class="file-meta"></p>
+                        </div>
+                    </div>
+                    <div class="file-actions">
+                        <span class="file-status"></span>
+                        <button class="btn btn-sm btn-primary convert-btn">转换</button>
+                        <button class="btn btn-sm btn-success download-btn" style="display:none;">下载</button>
+                    </div>
+                </div>
+                <div class="progress-bar-container" style="display:none;">
+                    <div class="progress-bar"></div>
+                </div>
+                <p class="error-msg" style="display:none;"></p>
+            </div>
+        </template>
+
+        <section class="metadata-panel" id="metadataPanel" style="display:none;">
+            <div class="metadata-card">
+                <div class="cover-art" id="coverArt">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="currentColor" opacity="0.3">
+                        <path d="M9 19V6l12-3v13M9 19a2 2 0 01-2 2 2 2 0 01-2-2 2 2 0 012-2h12M9 19a2 2 0 002 2 2 2 0 002-2 2 2 0 00-2-2"/>
+                    </svg>
+                </div>
+                <div class="metadata-info">
+                    <h3 class="metadata-title" id="metaTitle">—</h3>
+                    <p class="metadata-artist" id="metaArtist">—</p>
+                    <p class="metadata-album" id="metaAlbum">—</p>
+                    <p class="metadata-format" id="metaFormat">—</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>所有文件处理在你浏览器本地进行，不会上传到任何服务器</p>
+    </footer>
+
+    <script type="module" src="js/ncm-app.js"></script>
+</body>
+</html>
