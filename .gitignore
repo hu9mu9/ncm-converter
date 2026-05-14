@@ -5,3 +5,5 @@ package.json
 test.ncm
 test_output.*
 *.ncm
+
+.vercel
